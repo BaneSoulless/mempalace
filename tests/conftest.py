@@ -10,6 +10,17 @@ mempalace imports — so that module-level initialisations (e.g.
 instead of the real user profile.
 """
 
+import sys
+from pathlib import Path
+_mempalace_root = str(Path(__file__).parent.parent.resolve())
+if _mempalace_root in sys.path:
+    sys.path.remove(_mempalace_root)
+sys.path.insert(0, _mempalace_root)
+# Remove the shadow root 'tests' from sys.modules if it's there
+if "tests" in sys.modules:
+    del sys.modules["tests"]
+
+
 import os
 import shutil
 import tempfile

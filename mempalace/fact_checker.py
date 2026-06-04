@@ -341,6 +341,7 @@ if __name__ == "__main__":
     parser.add_argument("--stdin", action="store_true", help="Read text from stdin.")
     args = parser.parse_args()
 
+    text_in = ""
     if args.stdin:
         text_in = sys.stdin.read()
     elif args.text:
