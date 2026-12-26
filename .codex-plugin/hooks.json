@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${PLUGIN_ROOT}/hooks/mempal-user-prompt-submit-hook.sh\"",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/mempal-user-prompt-submit-hook.sh\"",
             "timeout": 15,
             "additionalContextLimit": 5000,
             "statusMessage": "Recalling Graphify memory"
