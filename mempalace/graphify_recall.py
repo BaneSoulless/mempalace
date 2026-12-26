@@ -1,11 +1,11 @@
-from __future__ import annotations
-
 """Fail-open Graphify hosted Memory recall for prompt-submit hooks.
 
 This module deliberately uses only the Python standard library. It opens a
 short-lived MCP Streamable HTTP session for each prompt and never persists
 credentials, prompts, or returned memories to disk.
 """
+
+from __future__ import annotations
 
 import json
 import logging
@@ -284,7 +284,7 @@ def recall_graphify_context(
         timeout = int(env.get("GRAPHIFY_MCP_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS))
     except (TypeError, ValueError):
         timeout = DEFAULT_TIMEOUT_SECONDS
-    timeout = max(1, min(timeout, 5))
+    timeout = max(1, min(timeout, 4))
 
     try:
         payload = _call_recall_tool(
