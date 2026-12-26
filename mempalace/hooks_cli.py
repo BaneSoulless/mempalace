@@ -950,7 +950,7 @@ def hook_user_prompt_submit(data: dict, harness: str):
     The hook is deliberately fail-open: missing credentials, unavailable
     Graphify, malformed responses, and timeouts never block prompt delivery.
     """
-    if not _palace_root_exists():
+    if not _palace_root_exists() or not isinstance(data, dict):
         _output({})
         return
 
