@@ -214,6 +214,7 @@ def _call_recall_tool(
                     "latest_only": True,
                     "include_sufficiency": True,
                     "include_turns": False,
+                    "include_candidates": False,
                     "token_budget": 3000,
                 },
             },
