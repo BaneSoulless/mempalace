@@ -22,6 +22,7 @@ HOOK_CONFIG = REPO_ROOT / ".claude-plugin" / "hooks" / "hooks.json"
 EVENT_TIMEOUT_BOUNDS: dict[str, tuple[int, int]] = {
     "Stop": (10, 30),
     "PreCompact": (60, 90),
+    "UserPromptSubmit": (5, 15),
 }
 
 
