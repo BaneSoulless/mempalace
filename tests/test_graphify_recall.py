@@ -420,3 +420,12 @@ def test_recall_fails_open_on_mismatched_json_rpc_response_id():
         opener=lambda request, timeout: FakeResponse(),
     )
     assert result is None
+
+
+def test_prompt_submit_hook_fails_open_on_non_object_payload():
+    from mempalace.hooks_cli import hook_user_prompt_submit
+
+    with patch("mempalace.hooks_cli._palace_root_exists", return_value=True):
+        with patch("mempalace.hooks_cli._output") as output:
+            hook_user_prompt_submit(["not", "an", "object"], "codex")
+    output.assert_called_once_with({})
