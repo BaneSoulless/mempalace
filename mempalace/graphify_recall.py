@@ -177,7 +177,11 @@ def _call_recall_tool(
         timeout,
         opener,
     )
-    if not initialized or initialized.get("error") or not isinstance(initialized.get("result"), dict):
+    if (
+        not initialized
+        or initialized.get("error")
+        or not isinstance(initialized.get("result"), dict)
+    ):
         return None
     if initialized["result"].get("protocolVersion") != MCP_PROTOCOL_VERSION:
         return None
