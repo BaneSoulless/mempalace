@@ -31,7 +31,8 @@ _SECRET_PATTERNS = (
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
     re.compile(r"\bsk-[A-Za-z0-9_-]{16,}\b"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
-    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----[\\s\\S]*?-----END (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    re.compile(r"(?i)(\\b(?:api[_-]?key|token|password|secret)\\s*[:=]\\s*)[^\\s,;]+"),
 )
 
 
@@ -134,10 +135,10 @@ def _post_json_rpc(
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
         "Accept": "application/json, text/event-stream",
-        "MCP-Protocol-Version": MCP_PROTOCOL_VERSION,
     }
     if session_id:
         headers["MCP-Session-Id"] = session_id
+        headers["MCP-Protocol-Version"] = MCP_PROTOCOL_VERSION
     request = Request(
         endpoint,
         data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
