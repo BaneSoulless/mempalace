@@ -992,6 +992,7 @@ def run_hook(hook_name: str, harness: str):
         "session-start": hook_session_start,
         "stop": hook_stop,
         "precompact": hook_precompact,
+        "user-prompt-submit": hook_user_prompt_submit,
     }
 
     handler = hooks.get(hook_name)
