@@ -23,7 +23,7 @@ export GRAPHIFY_REPOSITORY_ID="BaneSoulless/mempalace"
 export GRAPHIFY_MCP_URL="https://api.graphify.com/mcp"
 ```
 
-The token is sent only as an HTTPS Bearer credential. The prompt is sent to
+The endpoint is pinned to `https://api.graphify.com/mcp`; custom endpoints are rejected. The token is sent only as an HTTPS Bearer credential. The prompt is sent to
 Graphify as the recall query after common bearer/API-key patterns are redacted.
 The hook never writes the prompt, token, or recalled text to its log.
 
