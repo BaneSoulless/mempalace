@@ -385,3 +385,36 @@ def test_recall_fails_open_when_mcp_protocol_version_is_not_supported():
         opener=opener,
     )
     assert result is None
+
+
+def test_recall_fails_open_on_mismatched_json_rpc_response_id():
+    class FakeResponse:
+        headers = {}
+
+        def read(self):
+            return json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 999,
+                    "result": {"protocolVersion": "2025-03-26", "capabilities": {}},
+                }
+            ).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def getheader(self, name, default=None):
+            return default
+
+    result = recall_graphify_context(
+        "Continue",
+        environ={
+            "GRAPHIFY_MCP_TOKEN": "secret",
+            "GRAPHIFY_REPOSITORY_ID": "BaneSoulless/mempalace",
+        },
+        opener=lambda request, timeout: FakeResponse(),
+    )
+    assert result is None
