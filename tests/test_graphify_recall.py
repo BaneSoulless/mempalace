@@ -298,6 +298,7 @@ def test_codex_plugin_registers_prompt_submit_hook_with_bounded_timeout():
     assert hook["timeout"] == 15
     assert hook["additionalContextLimit"] == 5000
     assert "user-prompt-submit" in hook["command"]
+    assert "${PLUGIN_ROOT}" in hook["command"]
 
 
 def test_redact_prompt_removes_secret_assignments_and_private_key_blocks():
