@@ -179,3 +179,8 @@ This only needs to be done once — after that, the hooks auto-mine each session
 ## Cost
 
 **Zero extra tokens.** The hooks notify the AI that saves happened in the background — the AI doesn't need to write anything in the chat. All filing is handled automatically. Previous versions asked the AI to write diary entries and drawer content in the chat window, which cost ~$1/session in retransmitted tokens.
+
+
+## Graphify automatic prompt recall
+
+For automatic, pre-model recall from Graphify hosted Memory in Claude Code and Codex, see [Graphify automatic prompt recall](../docs/graphify-auto-recall.md). This is separate from local MemPalace transcript auto-save and requires a Graphify workspace MCP token configured in the host environment.
