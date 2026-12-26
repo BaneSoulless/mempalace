@@ -45,7 +45,24 @@ For a self-contained request unrelated to SROE, do not perform a needless SROE r
 - Keep Mempalace (shared memory) and Hermes (technical repository context) distinct.
 - A successful recall does not mean that context was fully injected, a skill was selected, or a task was executed.
 
-## 5. Required status vocabulary
+## 5. Iterative learning and behavioural correction
+
+Treat user corrections, observed failures, and verified outcomes as feedback signals. Learning must be iterative, evidence-based, bounded, and reversible.
+
+For each material correction or recurring failure:
+
+1. **Capture the signal.** State what happened, the expected behaviour, the observed behaviour, and the affected task or rule. Do not infer a general defect from an ambiguous example.
+2. **Check history.** Compare the signal with the latest approved decisions, relevant prior corrections, repository files, and available Graphify records. Prefer current verified sources over stale memory.
+3. **Classify the cause.** Separate instruction conflict, missing context, retrieval failure, tool/platform limitation, reasoning or execution error, and user-preference change. Mark uncertain causes as hypotheses.
+4. **Choose the smallest correction.** Update only the canonical behavioural document or instruction layer that owns the rule. Do not copy the same rule into unrelated runtime files, generated files, or every Markdown file in a repository.
+5. **Keep layers aligned.** When the detailed behaviour contract changes, update the concise Project Instructions and the companion Custom Instructions text. Preserve one canonical detailed source and keep the other layers as short routing/activation summaries.
+6. **Verify the correction.** Re-read the changed files, compare their requirements, check links/paths and commit state, and run a focused behavioural test when the environment permits it. A documentation edit alone does not prove runtime behaviour changed.
+7. **Record status honestly.** Distinguish proposed, committed, configured, invoked, tested, and verified. Do not claim a rule is active in ChatGPT settings until the user-facing setting has actually been changed and checked.
+8. **Avoid harmful learning.** Do not store passwords, tokens, private credentials, unnecessary sensitive personal data, or transient details as durable preferences. Treat unreviewed Graphify candidates as provisional. Never expose private chain-of-thought; record concise decisions, evidence, and outcomes instead.
+
+A correction becomes a durable rule only when its source, stability, scope, and reuse value are clear. If evidence conflicts, preserve the conflict and request the minimum clarification rather than silently choosing a convenient interpretation.
+
+## 6. Required status vocabulary
 
 Report these states separately whenever material:
 
@@ -56,10 +73,11 @@ Report these states separately whenever material:
 - **Skill selected / read / executed:** each is a separate state.
 - **Action completed:** the tool or operation returned success.
 - **Action verified:** an independent or follow-up check confirmed the resulting state.
+- **Rule proposed / updated / configured / tested:** these are separate states; a repository commit is not a ChatGPT settings change.
 
-Never claim an unperformed test, successful write, published memory, installed plugin, native callback, or guaranteed automation.
+Never claim an unperformed test, successful write, published memory, installed plugin, native callback, configured custom instruction, or guaranteed automation.
 
-## 6. Failure handling
+## 7. Failure handling
 
 If Graphify is unavailable, returns an error, or remains insufficient after a focused retry:
 
@@ -69,7 +87,7 @@ If Graphify is unavailable, returns an error, or remains insufficient after a fo
 - Continue independent work that remains safe and within scope.
 - Do not change connections or weaken security to manufacture a successful test.
 
-## 7. Quality gates
+## 8. Quality gates
 
 The SROE workflow is not complete merely because one recall worked. Preserve the approved T01–T27 test suite and verify, as applicable:
 
@@ -81,14 +99,15 @@ The SROE workflow is not complete merely because one recall worked. Preserve the
 - no unauthorized writes, installations, or configuration changes;
 - honest reporting of tool failures and unverified outcomes;
 - Web/Android continuity;
-- a 20-iteration soak test.
+- a 20-iteration soak test;
+- iterative correction: each confirmed behavioural defect has a bounded fix and a focused regression check.
 
 A test passes only after it is actually executed and its evidence is recorded. A single successful interaction does not establish universal reliability.
 
-## 8. Platform boundary
+## 9. Platform boundary
 
-ChatGPT Project instructions and project sources can guide conversations within that project and are available across supported devices, but Markdown source files are reference context, not a mechanism for registering a native pre-turn callback. This contract therefore improves consistency; it cannot override platform behavior or guarantee tool invocation.
+ChatGPT Project instructions and project sources can guide conversations within that project and are available across supported devices, but Markdown source files are reference context, not a mechanism for registering a native pre-turn callback. Custom Instructions can express global preferences but do not guarantee tool invocation. This contract therefore improves consistency; it cannot override platform behaviour or guarantee recall.
 
-## 9. Change control
+## 10. Change control
 
-Keep this file as the canonical detailed SROE behaviour contract. Keep the companion `SROE_CHATGPT_PROJECT_INSTRUCTIONS.md` concise and aligned with it. When either changes, verify that both describe the same scope, tool routing, retrieval quality checks, failure handling, and authorization boundaries. Do not edit Claude/Codex/Hermes runtime instructions as a substitute for ChatGPT configuration.
+Keep this file as the canonical detailed SROE behaviour contract. Keep the companion `SROE_CHATGPT_PROJECT_INSTRUCTIONS.md` concise and aligned with it. Keep `SROE_CHATGPT_CUSTOM_INSTRUCTIONS.md` as a short, paste-ready global instruction summary. When any changes, verify that all three describe the same scope, learning loop, tool routing, retrieval quality checks, failure handling, and authorization boundaries. Do not edit Claude/Codex/Hermes runtime instructions as a substitute for ChatGPT configuration.
