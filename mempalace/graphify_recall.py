@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """Fail-open Graphify hosted Memory recall for prompt-submit hooks.
 
 This module deliberately uses only the Python standard library. It opens a
