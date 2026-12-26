@@ -42,7 +42,7 @@ The hook never writes the prompt, token, or recalled text to its log.
 
 The hook uses a short-lived MCP session for each prompt. The configured
 15-second host timeout is an upper bound; each HTTP request has a bounded
-3-second default timeout (configurable from 1 to 5 seconds with
+3-second default timeout (configurable from 1 to 4 seconds with
 `GRAPHIFY_MCP_TIMEOUT_SECONDS`).
 
 ## Enable and trust
