@@ -943,6 +943,43 @@ def hook_precompact(data: dict, harness: str):
     _output({})
 
 
+
+def hook_user_prompt_submit(data: dict, harness: str):
+    """Inject relevant published Graphify memory before the model sees a prompt.
+
+    The hook is deliberately fail-open: missing credentials, unavailable
+    Graphify, malformed responses, and timeouts never block prompt delivery.
+    """
+    if not _palace_root_exists() or not isinstance(data, dict):
+        _output({})
+        return
+
+    prompt = data.get("prompt")
+    if not isinstance(prompt, str) or not prompt.strip():
+        _output({})
+        return
+
+    try:
+        from .graphify_recall import recall_graphify_context
+
+        context = recall_graphify_context(prompt)
+    except Exception as exc:
+        _log(f"Graphify prompt recall skipped ({type(exc).__name__})")
+        context = None
+
+    if not context:
+        _output({})
+        return
+
+    _output(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit",
+                "additionalContext": context,
+            }
+        }
+    )
+
 def run_hook(hook_name: str, harness: str):
     """Main entry point: read stdin JSON, dispatch to hook handler."""
     try:
@@ -955,6 +992,7 @@ def run_hook(hook_name: str, harness: str):
         "session-start": hook_session_start,
         "stop": hook_stop,
         "precompact": hook_precompact,
+        "user-prompt-submit": hook_user_prompt_submit,
     }
 
     handler = hooks.get(hook_name)

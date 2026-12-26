@@ -32,6 +32,19 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${PLUGIN_ROOT}/hooks/mempal-user-prompt-submit-hook.sh\"",
+            "timeout": 15,
+            "additionalContextLimit": 5000,
+            "statusMessage": "Recalling Graphify memory"
+          }
+        ]
+      }
     ]
   }
 }
