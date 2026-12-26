@@ -195,6 +195,7 @@ def test_recall_sends_only_read_only_recall_tool_and_explicit_repository():
         assert args["profile"] == "team"
         assert args["latest_only"] is True
         assert args["include_turns"] is False
+        assert args["include_candidates"] is False
         return FakeResponse(
             {
                 "jsonrpc": "2.0",
