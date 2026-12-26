@@ -431,7 +431,7 @@ def test_prompt_submit_hook_fails_open_on_non_object_payload():
     output.assert_called_once_with({})
 
 
-def test_codex_prompt_submit_wrapper_does_not_persist_stdin(tmp_path):
+def test_codex_prompt_submit_wrapper_does_not_persist_stdin():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
