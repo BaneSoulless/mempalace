@@ -297,3 +297,38 @@ def test_codex_plugin_registers_prompt_submit_hook_with_bounded_timeout():
     assert hook["timeout"] == 15
     assert hook["additionalContextLimit"] == 5000
     assert "user-prompt-submit" in hook["command"]
+
+
+def test_redact_prompt_removes_secret_assignments_and_private_key_blocks():
+    prompt = (
+        "api_key=abc123secretvalue password:verysecret "
+        "-----BEGIN PRIVATE KEY-----\\nprivate-material\\n-----END PRIVATE KEY-----"
+    )
+    redacted = _redact_prompt(prompt)
+    assert "abc123secretvalue" not in redacted
+    assert "verysecret" not in redacted
+    assert "private-material" not in redacted
+
+
+def test_prompt_submit_dispatch_is_registered():
+    import io
+
+    from mempalace.hooks_cli import run_hook
+
+    payload = json.dumps({"prompt": "Continue the Graphify integration"})
+    with patch("sys.stdin", io.StringIO(payload)):
+        with patch("mempalace.hooks_cli._palace_root_exists", return_value=True):
+            with patch(
+                "mempalace.graphify_recall.recall_graphify_context",
+                return_value="Historical context.",
+            ):
+                with patch("mempalace.hooks_cli._output") as output:
+                    run_hook("user-prompt-submit", "codex")
+    output.assert_called_once_with(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit",
+                "additionalContext": "Historical context.",
+            }
+        }
+    )
