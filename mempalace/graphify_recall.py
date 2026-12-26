@@ -273,7 +273,9 @@ def recall_graphify_context(
         return None
 
     endpoint = env.get("GRAPHIFY_MCP_URL", DEFAULT_GRAPHIFY_MCP_URL).strip()
-    if not endpoint.startswith("https://"):
+    # This integration is intentionally pinned to Graphify hosted MCP.
+    # Do not let an environment override redirect private prompts elsewhere.
+    if endpoint != DEFAULT_GRAPHIFY_MCP_URL:
         return None
 
     safe_prompt = _redact_prompt(prompt).strip()
