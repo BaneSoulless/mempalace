@@ -147,7 +147,10 @@ def _post_json_rpc(
     )
     with opener(request, timeout=timeout) as response:
         new_session_id = _header(response, "MCP-Session-Id") or session_id
-        return _parse_response(response), new_session_id
+        parsed = _parse_response(response)
+        if "id" in payload and parsed and parsed.get("id") != payload["id"]:
+            return None, new_session_id
+        return parsed, new_session_id
 
 
 def _call_recall_tool(
