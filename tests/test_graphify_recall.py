@@ -332,3 +332,16 @@ def test_prompt_submit_dispatch_is_registered():
             }
         }
     )
+
+
+def test_recall_rejects_non_graphify_https_endpoint():
+    result = recall_graphify_context(
+        "Continue",
+        environ={
+            "GRAPHIFY_MCP_TOKEN": "secret",
+            "GRAPHIFY_REPOSITORY_ID": "BaneSoulless/mempalace",
+            "GRAPHIFY_MCP_URL": "https://example.test/mcp",
+        },
+        opener=lambda request, timeout: pytest.fail("non-Graphify endpoint must be rejected"),
+    )
+    assert result is None
