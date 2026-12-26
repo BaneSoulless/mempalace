@@ -1,5 +1,5 @@
 {
-  "description": "MemPalace auto-save and pre-compact hooks",
+  "description": "MemPalace Graphify auto-recall, auto-save, and pre-compact hooks",
   "hooks": {
     "Stop": [
       {
@@ -19,6 +19,17 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/mempal-precompact-hook.sh\"",
             "timeout": 90
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/mempal-user-prompt-submit-hook.sh\"",
+            "timeout": 15
           }
         ]
       }
