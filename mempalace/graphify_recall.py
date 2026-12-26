@@ -176,6 +176,8 @@ def _call_recall_tool(
     )
     if not initialized or initialized.get("error") or not isinstance(initialized.get("result"), dict):
         return None
+    if initialized["result"].get("protocolVersion") != MCP_PROTOCOL_VERSION:
+        return None
 
     _post_json_rpc(
         endpoint,
