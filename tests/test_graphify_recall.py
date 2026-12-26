@@ -239,3 +239,61 @@ def test_recall_rejects_non_https_endpoint():
         opener=lambda request, timeout: pytest.fail("insecure endpoint must be rejected"),
     )
     assert result is None
+
+
+def test_prompt_submit_hook_injects_context_for_both_harnesses():
+    from mempalace.hooks_cli import hook_user_prompt_submit
+
+    for harness in ("claude-code", "codex"):
+        with patch("mempalace.hooks_cli._palace_root_exists", return_value=True):
+            with patch(
+                "mempalace.graphify_recall.recall_graphify_context",
+                return_value="Historical Graphify memory (context only).",
+            ):
+                with patch("mempalace.hooks_cli._output") as output:
+                    hook_user_prompt_submit({"prompt": "Continue this work"}, harness)
+        output.assert_called_once_with(
+            {
+                "hookSpecificOutput": {
+                    "hookEventName": "UserPromptSubmit",
+                    "additionalContext": "Historical Graphify memory (context only).",
+                }
+            }
+        )
+
+
+def test_prompt_submit_hook_fails_open_when_recall_is_unavailable():
+    from mempalace.hooks_cli import hook_user_prompt_submit
+
+    with patch("mempalace.hooks_cli._palace_root_exists", return_value=True):
+        with patch(
+            "mempalace.graphify_recall.recall_graphify_context",
+            side_effect=TimeoutError("timeout"),
+        ):
+            with patch("mempalace.hooks_cli._output") as output:
+                hook_user_prompt_submit({"prompt": "Continue this work"}, "codex")
+    output.assert_called_once_with({})
+
+
+def test_prompt_submit_hook_ignores_missing_prompt():
+    from mempalace.hooks_cli import hook_user_prompt_submit
+
+    with patch("mempalace.hooks_cli._palace_root_exists", return_value=True):
+        with patch("mempalace.hooks_cli._output") as output:
+            hook_user_prompt_submit({}, "codex")
+    output.assert_called_once_with({})
+
+
+def test_codex_plugin_registers_prompt_submit_hook_with_bounded_timeout():
+    from pathlib import Path
+
+    config = json.loads(
+        (Path(__file__).resolve().parents[1] / ".codex-plugin" / "hooks.json").read_text()
+    )
+    entries = config["hooks"]["UserPromptSubmit"]
+    assert len(entries) == 1
+    hook = entries[0]["hooks"][0]
+    assert hook["type"] == "command"
+    assert hook["timeout"] == 15
+    assert hook["additionalContextLimit"] == 5000
+    assert "user-prompt-submit" in hook["command"]
