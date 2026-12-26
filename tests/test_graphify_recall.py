@@ -345,3 +345,43 @@ def test_recall_rejects_non_graphify_https_endpoint():
         opener=lambda request, timeout: pytest.fail("non-Graphify endpoint must be rejected"),
     )
     assert result is None
+
+
+def test_recall_fails_open_when_mcp_protocol_version_is_not_supported():
+    class FakeResponse:
+        headers = {}
+
+        def __init__(self, payload):
+            self.payload = payload
+
+        def read(self):
+            return json.dumps(self.payload).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def getheader(self, name, default=None):
+            return default
+
+    def opener(request, timeout):
+        payload = json.loads(request.data.decode())
+        return FakeResponse(
+            {
+                "jsonrpc": "2.0",
+                "id": payload.get("id"),
+                "result": {"protocolVersion": "2099-01-01", "capabilities": {}},
+            }
+        )
+
+    result = recall_graphify_context(
+        "Continue",
+        environ={
+            "GRAPHIFY_MCP_TOKEN": "secret",
+            "GRAPHIFY_REPOSITORY_ID": "BaneSoulless/mempalace",
+        },
+        opener=opener,
+    )
+    assert result is None
