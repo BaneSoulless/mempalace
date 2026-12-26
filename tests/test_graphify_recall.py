@@ -429,3 +429,17 @@ def test_prompt_submit_hook_fails_open_on_non_object_payload():
         with patch("mempalace.hooks_cli._output") as output:
             hook_user_prompt_submit(["not", "an", "object"], "codex")
     output.assert_called_once_with({})
+
+
+def test_codex_prompt_submit_wrapper_does_not_persist_stdin(tmp_path):
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / ".codex-plugin" / "hooks.json").read_text())
+    command = config["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
+    assert "mempal-user-prompt-submit-hook.sh" in command
+
+    wrapper = (root / ".codex-plugin" / "hooks" / "mempal-user-prompt-submit-hook.sh").read_text()
+    assert "mktemp" not in wrapper
+    assert "INPUT_FILE" not in wrapper
+    assert "mempalace hook run --hook user-prompt-submit --harness codex" in wrapper
